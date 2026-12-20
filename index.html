@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>可涵一家的小鎮</title>
+<meta name="claude:search" content="上課用的互動小鎮地圖。老師把建築貼紙拖到地圖上布置小鎮，再替四個角色標記平常會去的地方，畫面會圍出每個人的生活圈形狀。貼紙可以隨時移動、改名或刪除，生活圈會跟著改變。米白底、粗線條的扁平插畫風格，類似電子白板教具或生活圈地圖。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f8f4ec;--ink:#3b3a38;--card:#fffdf8;--blue:#8fb2c8;--blue2:#d4e3ec;--mute:#7a766f;--red:#b25b4c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Chiron GoRound TC","Noto Sans TC",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-user-select:none;user-select:none}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:4px 5px 0 var(--ink)}
+button{font:inherit;font-weight:800;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:999px;padding:6px 16px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;min-height:44px;touch-action:manipulation}
+button:active{transform:translate(3px,3px);box-shadow:none}
+button.pri{background:var(--blue)}
+button:focus-visible,input:focus-visible{outline:3px solid #e9a23b;outline-offset:2px}
+input[type=text]{font:inherit;font-size:18px;border:3px solid var(--ink);border-radius:12px;padding:6px 10px;width:100%;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.page{display:none;flex:1;min-height:0;flex-direction:column}
+.page.on{display:flex}
+a.logo,button.logo{padding:0;min-height:0;cursor:pointer}
+#vHome{position:relative;overflow-y:auto;align-items:center;justify-content:center;padding:28px}
+.hw{width:min(1300px,100%);display:flex;flex-direction:column;gap:30px;align-items:center}
+.hw h1{font-size:clamp(40px,5vw,64px);font-weight:900;margin:0;letter-spacing:2px;line-height:1.1;text-align:center}
+.hw .sub{font-size:22px;margin:-14px 0 0;color:var(--mute);text-align:center}
+.pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;width:100%}
+.pic{border:4px solid var(--ink);border-radius:24px;box-shadow:5px 6px 0 var(--ink);aspect-ratio:1;background-size:300% 100%;background-position:0 50%;position:relative;overflow:hidden}
+.pic span{position:absolute;left:12px;bottom:12px;background:var(--c);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:2px 16px;font-size:22px;font-weight:900}
+.hbs{display:grid;grid-template-columns:1fr 1fr;gap:26px;width:100%}
+.hc{display:flex;align-items:center;gap:22px;text-align:left;border-radius:28px;padding:22px 28px;box-shadow:6px 7px 0 var(--ink);border-width:4px}
+.hc:active{transform:translate(6px,7px)}
+.hc .n{flex:none;width:84px;height:84px;border-radius:22px;border:4px solid var(--ink);display:grid;place-items:center;background:#fffdf8}
+.hc b{display:block;font-size:34px;font-weight:900;line-height:1.15}
+.hc small{display:block;font-size:18px;font-weight:700;color:#4d4a45;margin-top:4px}
+.hc .tg2{display:inline-block;font-size:16px;font-weight:900;background:var(--ink);color:#fff;border-radius:999px;padding:1px 12px;margin-bottom:6px}
+.hc.a{background:var(--blue)}
+.hc.b{background:#f2d49b}
+@media(max-width:800px){.pics{grid-template-columns:1fr 1fr}.hbs{grid-template-columns:1fr}}
+</style>
+<section id="vHome" class="page"><button class="lotbtn" data-lot style="position:absolute;top:16px;right:18px">抽籤</button>
+  <div class="hw">
+    <h1>可涵一家的小鎮</h1>
+    <p class="sub">跟著可涵一家人，看看大家每天都去哪裡。</p>
+    <div class="pics">
+      <div class="pic" style="background-image:url(comics/gpa.jpg);--c:#5f8f52"><span>爺爺</span></div>
+      <div class="pic" style="background-image:url(comics/mom.jpg);--c:#c76b98"><span>媽媽</span></div>
+      <div class="pic" style="background-image:url(comics/kh.jpg);--c:#d4912a"><span>可涵</span></div>
+      <div class="pic" style="background-image:url(comics/dad.jpg);--c:#4f7fae"><span>爸爸</span></div>
+    </div>
+    <div class="hbs">
+      <button class="hc a" data-go="town"><span class="n"><svg width="50" height="50" viewBox="0 0 32 32" fill="none" stroke="#3b3a38" stroke-width="2.6" stroke-linejoin="round"><path d="M3 8 L11 5 L21 8 L29 5 V24 L21 27 L11 24 L3 27 Z" fill="#dfe6c4"/><path d="M11 5 V24 M21 8 V27"/><circle cx="16" cy="15" r="3" fill="#b25b4c"/></svg></span><span><span class="tg2">活動一</span><b>布置小鎮</b><small>放上建築貼紙，標出家人會去的地方</small></span></button>
+      <button class="hc b" data-go="quiz"><span class="n"><svg width="50" height="50" viewBox="0 0 32 32" fill="none" stroke="#3b3a38" stroke-width="2.6" stroke-linejoin="round"><path d="M6 4 V29" /><path d="M6 5 H25 L21 11 L25 17 H6" fill="#c0604f"/></svg></span><span><span class="tg2">關卡一</span><b>闖關問答</b><small>是非、選擇和連連看，一共 11 題</small></span></button>
+    </div>
+  </div>
+</section>
+<section id="vTown" class="page">
+
+<style>
+header{display:flex;align-items:center;gap:14px;padding:10px 16px 8px;flex-wrap:wrap}
+.logo{width:48px;height:48px;border:3px solid var(--ink);border-radius:14px;background:var(--blue);display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink)}
+header h1{font-size:30px;font-weight:900;margin:0}
+.tools{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;border:3px solid var(--ink);border-radius:999px;background:var(--card);padding:3px;gap:2px;box-shadow:3px 3px 0 var(--ink);align-items:center}
+.seg span{padding:0 8px 0 10px;font-weight:800;font-size:15px}
+.seg button{border:0;box-shadow:none;min-height:38px;padding:2px 12px;background:transparent}
+.seg button.on{background:var(--blue2)}
+.seg button:active{transform:none}
+</style>
+<header>
+  <button class="logo" data-go="home" aria-label="回首頁"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#3b3a38" stroke-width="3" stroke-linejoin="round"><path d="M5 15 L16 5 L27 15 V27 H5 Z" fill="#fffdf8"/><rect x="13" y="18" width="6" height="9" fill="#b25b4c"/></svg></button>
+  <h1>可涵住的小鎮</h1>
+  <div class="tools">
+    <div class="seg" id="sizes"><span>貼紙</span><button data-s="0">小</button><button data-s="1">中</button><button data-s="2">大</button></div>
+    <button class="lotbtn" data-lot>抽籤</button>
+    <button id="undo">復原</button>
+    <button id="demo">範例小鎮</button>
+    <button id="blank">只留家</button>
+  </div>
+</header>
+
+<style>
+main{flex:1;min-height:0;display:grid;grid-template-columns:230px minmax(0,1fr) 300px;gap:14px;padding:2px 16px 16px}
+#tray{overflow-y:auto;padding:12px 10px}
+#tray h3{margin:10px 4px 6px;font-size:15px;font-weight:900;display:flex;align-items:center;gap:6px}
+#tray h3:first-child{margin-top:0}
+#tray h3 i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ti{display:flex;flex-direction:column;align-items:center;gap:0;border:2px solid var(--ink);border-radius:14px;background:#fff;padding:4px 2px 6px;cursor:grab;touch-action:none;font-size:15px;font-weight:800;line-height:1.2;text-align:center}
+.ti:active{background:var(--blue2)}
+.ti svg{width:64px;height:56px;pointer-events:none}
+.hint{font-size:13px;color:var(--mute);margin:10px 4px 0}
+#stage{position:relative;overflow:hidden;padding:0;display:flex}
+#map{width:100%;height:100%;display:block;touch-action:none;background:#efe6cf}
+.stk{cursor:grab}
+.stk.sel .ring{display:block}
+.ring{display:none}
+#banner{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:var(--c);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:6px 8px 6px 20px;box-shadow:3px 3px 0 var(--ink);font-size:19px;font-weight:900;white-space:nowrap;z-index:2}
+#banner[hidden]{display:none}
+#banner button{min-height:38px;font-size:16px}
+#toast{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:8px 20px;font-weight:800;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.on{opacity:1}
+</style>
+<main>
+  <aside class="card" id="tray"></aside>
+  <div class="card" id="stage">
+    <div id="banner" hidden><span id="bannerT"></span><button id="bannerX">標記完成</button></div>
+    <svg id="map" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="可涵住的小鎮地圖">
+      <g id="bg"></g><g id="shapes"></g><g id="spokes"></g><g id="stks"></g><g id="tags"></g>
+    </svg>
+    <div id="toast"></div>
+    <div id="zoom"><button id="zOut" aria-label="縮小">−</button><button id="zPct" title="回到 100%">100%</button><button id="zIn" aria-label="放大">＋</button></div>
+  </div>
+
+<style>
+#side{overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:2px 4px 8px 2px}
+.pc{background:var(--card);border:3px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:8px;display:flex;flex-direction:column;gap:6px}
+.pc.on{background:color-mix(in srgb,var(--c) 18%,#fffdf8)}
+.pc .hd{display:flex;align-items:center;gap:10px;border-radius:14px;padding:6px 10px;text-align:left;width:100%;box-shadow:2px 2px 0 var(--ink)}
+.pc .bd{flex:none;width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);background:var(--c);color:#fff;display:grid;place-items:center;font-size:19px;font-weight:900}
+.pc .nm{flex:1;font-size:19px;line-height:1.2}
+.pc .nm small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.pc .ct{font-size:13px;font-weight:800;color:var(--c);text-align:right;line-height:1.2}
+.row2{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));align-items:center;gap:4px;font-size:14px;font-weight:800;padding:0 2px}
+.row2 button{min-height:36px;padding:0 2px;font-size:13px;border-width:2px;box-shadow:none}
+.row2 button.on{background:var(--c);color:#fff}
+.sw{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;padding:2px 4px;cursor:pointer}
+.sw input{width:22px;height:22px;accent-color:var(--ink)}
+.both{display:flex;gap:8px}
+.both button{flex:1;font-size:15px}
+#selBox{padding:12px}
+#selBox[hidden]{display:none}
+#selBox h2{margin:0 0 8px;font-size:17px}
+#selBox .both{margin-top:10px}
+#del{background:#f3d3cc}
+#pic{position:fixed;inset:0;z-index:55;background:rgba(40,38,35,.75);display:grid;place-items:center;padding:20px}
+#pic[hidden]{display:none}
+#pic .pb{position:relative;width:min(1500px,96vw)}
+#pic img{width:100%;max-height:90vh;object-fit:contain;display:block;border:4px solid var(--ink);border-radius:24px;box-shadow:6px 8px 0 var(--ink);background:#fff}
+#pic .lx{position:absolute;top:-14px;right:-14px;width:52px;height:52px;padding:0;border-radius:50%}
+.thinkbtn{background:#f2d49b;font-size:22px}
+#zoom{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:4px;background:var(--card);border:3px solid var(--ink);border-radius:999px;padding:3px;box-shadow:3px 3px 0 var(--ink);z-index:2}
+#zoom button{min-height:34px;min-width:34px;padding:0 8px;border:0;box-shadow:none;font-size:18px;background:transparent}
+#zoom button:active{transform:none;background:var(--blue2)}
+#zPct{font-size:14px!important;min-width:58px!important}
+.lotbtn{background:#efe4f4}
+#lot{position:fixed;inset:0;z-index:60;background:rgba(40,38,35,.5);display:grid;place-items:center}
+#lot[hidden]{display:none}
+#lot .lc2{position:relative;width:min(560px,92vw);padding:26px 26px 22px;background:var(--card);border:4px solid var(--ink);border-radius:28px;box-shadow:6px 8px 0 var(--ink);text-align:center}
+#lot .lx{position:absolute;top:12px;right:12px;width:46px;height:46px;padding:0;border-radius:50%}
+#lot .lt{font-size:26px;font-weight:900}
+#lot .lt input{width:76px;font-size:24px;text-align:center;padding:2px 6px;margin:0 4px}
+#lotNum{margin:16px auto;width:220px;height:220px;border-radius:50%;border:5px solid var(--ink);background:#7b6aa8;color:#fff;display:grid;place-items:center;font-size:118px;font-weight:900;box-shadow:5px 6px 0 var(--ink)}
+#lotNum.roll{background:#b3a6d1}
+#lot .lb2{display:flex;gap:12px;justify-content:center}
+#lot .lb2 button{font-size:22px}
+#lotInfo{margin-top:12px;font-size:17px;font-weight:800;color:var(--mute)}
+#lotList{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px;min-height:32px}
+#lotList span{min-width:34px;padding:2px 6px;border-radius:10px;background:#ebe5f3;font-weight:900;font-size:17px}
+.clk{position:fixed;left:12px;bottom:8px;z-index:70;display:none;align-items:center;background:rgba(74,63,53,.35);color:rgba(255,250,240,.9);border-radius:999px;padding:2px 9px;font:600 12px/1.2 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.06em;box-shadow:0 2px 8px rgba(0,0,0,.2);pointer-events:none}
+.clk.on{display:flex}
+.qtop{display:flex;gap:10px;align-items:center}
+.qtop button{min-height:42px;font-size:17px}
+.row3{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.row3 .st{min-height:38px;padding:2px 14px;font-size:15px;background:var(--c);color:#fff}
+#story{position:fixed;inset:0;z-index:50;background:rgba(40,38,35,.72);display:grid;place-items:center;padding:24px}
+#story[hidden]{display:none}
+#story .box{background:var(--card);border:4px solid var(--ink);border-radius:26px;box-shadow:6px 8px 0 var(--ink);padding:16px 20px 20px;width:min(1500px,96vw);display:flex;flex-direction:column;gap:14px}
+#story .top{display:flex;align-items:center;gap:12px}
+#story .top .bd{width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);background:var(--c);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900}
+#story h2{margin:0;font-size:28px;font-weight:900;flex:1}
+#story img{width:100%;max-height:68vh;object-fit:contain;border-radius:14px;display:block}
+#story .nav{display:flex;justify-content:space-between;gap:10px}
+#story .nav button{font-size:18px;min-width:130px}
+</style>
+  <aside id="side">
+    <div id="people"></div>
+    <div class="both"><button id="showAll">全部顯示</button><button id="hideAll">全部隱藏</button></div>
+    <div class="card" id="selBox" hidden>
+      <h2>選取的貼紙</h2>
+      <input type="text" id="selName" aria-label="貼紙名稱">
+      <div class="both"><button id="dup">複製一張</button><button id="del">刪除</button></div>
+    </div>
+    <p class="hint" style="margin:0 4px">點角色名字開始標記，再點地圖上的貼紙，就能加入或取消他會去的地方。</p>
+  </aside>
+</main>
+
+</section>
+<style>
+#vQuiz{padding:0 16px 16px}
+.qh{display:flex;align-items:center;gap:14px;padding:10px 0 12px;flex-wrap:wrap}
+.qh h1{font-size:30px;font-weight:900;margin:0}
+.dots{margin-left:auto;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.dots i{width:22px;height:22px;border-radius:50%;border:3px solid var(--ink);background:#fffdf8;display:block}
+.dots i.cur{background:var(--blue);transform:scale(1.2)}
+.dots i.ok{background:#7fb069}
+.dots i.no{background:#d9786a}
+.qm{flex:1;min-height:0;overflow-y:auto;display:flex;justify-content:center;align-items:flex-start;padding:6px}
+.qc{width:min(1280px,100%);padding:30px 40px 30px;display:flex;flex-direction:column;gap:22px}
+.qn{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:900;color:var(--mute)}
+.qn span{background:var(--ink);color:#fff;border-radius:999px;padding:2px 16px}
+.qq{font-size:clamp(26px,2.6vw,38px);font-weight:900;line-height:1.5;margin:0}
+.tf{display:flex;gap:40px;justify-content:center;padding:10px 0}
+.tf button{width:170px;height:170px;border-radius:50%;font-size:96px;line-height:1;border-width:5px;box-shadow:6px 7px 0 var(--ink);display:grid;place-items:center;padding:0}
+.tf .o{background:#dcebd2;color:#3f7a35}
+.tf .x{background:#f6dcd6;color:#b25b4c}
+.mc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mc button{border-radius:20px;text-align:left;font-size:26px;padding:14px 22px;display:flex;gap:14px;align-items:center;min-height:78px}
+.mc button span{flex:none;width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-size:22px;background:var(--blue2)}
+.qc button.pick{outline:5px solid #e9a23b;outline-offset:3px}
+.qc button.right{background:#bfe0ad!important}
+.qc button.wrong{background:#f3c2b8!important}
+.qc button:disabled{cursor:default}
+.fb{border:3px solid var(--ink);border-radius:20px;padding:14px 20px;font-size:23px;line-height:1.55}
+.fb b{font-size:28px;margin-right:10px}
+.fb.ok{background:#e3f1da}
+.fb.no{background:#fbe5e0}
+.qnav{display:flex;justify-content:space-between;gap:12px}
+.qnav button{font-size:22px;min-width:150px;min-height:56px}
+.mt{position:relative;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(80px,.7fr) minmax(0,1fr);row-gap:16px}
+.mt svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.ml,.mr{display:flex;align-items:center;gap:12px;border-radius:18px;font-size:24px;text-align:left;padding:10px 16px;min-height:80px;font-weight:800}
+.ml{grid-column:1;justify-content:space-between}
+.mr{grid-column:3}
+.ml i,.mr i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);display:block}
+.ml.sel,.mr.sel{background:#fff0cf;outline:5px solid #e9a23b;outline-offset:2px}
+.mr b{font-size:24px}
+.end{text-align:center;align-items:center}
+.end .sc{font-size:110px;font-weight:900;line-height:1}
+.end .sc small{font-size:40px;color:var(--mute)}
+@media(max-width:800px){.mc{grid-template-columns:1fr}.tf button{width:120px;height:120px;font-size:64px}}
+</style>
+<section id="vQuiz" class="page">
+  <div class="qh">
+    <button class="logo" data-go="home" aria-label="回首頁"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#3b3a38" stroke-width="3" stroke-linejoin="round"><path d="M5 15 L16 5 L27 15 V27 H5 Z" fill="#fffdf8"/><rect x="13" y="18" width="6" height="9" fill="#b25b4c"/></svg></button>
+    <h1>關卡一　闖關問答</h1>
+    <div class="qtop"><button id="qRestart">重新開始</button><button class="lotbtn" data-lot>抽籤</button></div>
+    <div class="dots" id="qDots"></div>
+  </div>
+  <div class="qm"><div class="card qc" id="qCard"></div></div>
+</section>
+<div id="lot" hidden role="dialog" aria-label="抽籤"><div class="lc2"><button class="lx" id="lotX" aria-label="關閉">✕</button><div class="lt">抽籤（1 ～<input type="number" id="lotN" min="2" max="60" value="26" aria-label="最大號碼">號）</div><div id="lotNum">？</div><div class="lb2"><button class="pri" id="lotGo">抽一個！</button><button id="lotRs">全部重來</button></div><div id="lotInfo">抽過的號碼不會再抽到</div><div id="lotList"></div></div></div>
+<div id="pic" hidden role="dialog" aria-label="延伸思考"><div class="pb"><img src="comics/think.jpg" alt="社會現場：四個人分享自己喜歡的生活圈，生活圈沒有大小好壞之分，適合自己的生活需求才是重要的。"><button class="lx" id="picX" aria-label="關閉">✕</button></div></div>
+<div class="clk" id="clk"><span id="clkT">00:00</span></div>
+<div id="story" hidden role="dialog" aria-modal="true" aria-labelledby="storyT"><div class="box"><div class="top"><span class="bd" id="storyB"></span><h2 id="storyT"></h2><button id="storyX">關閉</button></div><img id="storyI" alt=""><div class="nav"><button id="storyP">← 上一位</button><button id="storyN">下一位 →</button></div></div></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const K='#3b3a38';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg=$('map');
+
+/* ---------- 畫圖小工具 ---------- */
+const R=(x,y,w,h,f,rx=5,sw=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${K}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+const C=(x,y,r,f,sw=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${K}" stroke-width="${sw}"/>`;
+const PA=(d,f='none',sw=4)=>`<path d="${d}" fill="${f}" stroke="${K}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const W=(x,y,w=14,h=14)=>R(x,y,w,h,'#d6e6ee',3,3);
+const sign=(g,y)=>`<g transform="translate(0 ${y})">${C(0,0,17,'#fffdf8',3)}${g}</g>`;
+const G={
+  cup:PA('M-8 -6 H6 V2 A7 7 0 0 1 -8 2 Z','#fffdf8',2.5)+PA('M6 -3 A4 4 0 0 1 6 4','none',2.5),
+  bowl:PA('M-11 -1 H11 A11 9 0 0 1 -11 -1 Z','#e9a23b',2.5)+PA('M-3 -10 L0 -2 M5 -10 L2 -2','none',2.5),
+  cart:PA('M-12 -8 H-7 L-4 4 H8 L11 -4 H-6','none',2.8)+`<circle cx="-3" cy="9" r="2.6" fill="${K}"/><circle cx="7" cy="9" r="2.6" fill="${K}"/>`,
+  shirt:PA('M-5 -9 L-11 -5 L-8 0 L-6 -1 V9 H6 V-1 L8 0 L11 -5 L5 -9 Q0 -5 -5 -9 Z','#f2a7a0',2.5),
+  cross:`<path d="M-4 -11 h8 v7 h7 v8 h-7 v7 h-8 v-7 h-7 v-8 h7 z" fill="#d9534f" stroke="${K}" stroke-width="2"/>`,
+  book:PA('M0 -6 Q-6 -10 -11 -7 V8 Q-6 5 0 8 Q6 5 11 8 V-7 Q6 -10 0 -6 Z M0 -6 V8','#fffdf8',2.5),
+  pencil:PA('M-9 9 L-7 3 L5 -9 L9 -5 L-3 7 Z','#e9a23b',2.5),
+  film:`<rect x="-12" y="-8" width="24" height="16" rx="2" fill="${K}"/>`+[-9,-2,5].map(x=>`<rect x="${x}" y="-6" width="4" height="3" fill="#fff"/><rect x="${x}" y="3" width="4" height="3" fill="#fff"/>`).join(''),
+  brief:R(-11,-5,22,15,'#a0603a',2,2.5)+PA('M-4 -5 V-9 H4 V-5','none',2.5),
+  t24:`<text y="5" text-anchor="middle" font-size="14" font-weight="900" fill="${K}">24</text>`,
+  bus:R(-10,-8,20,14,'#e9a23b',3,2.5)+`<circle cx="-5" cy="8" r="2.6" fill="${K}"/><circle cx="5" cy="8" r="2.6" fill="${K}"/>`
+};
+function shop(body,a1,a2,g){
+  let s=R(-48,-22,96,58,body);
+  s+=`<path d="M-54 -26 H54 L50 -4 H-50 Z" fill="${a1}"/>`;
+  for(let i=1;i<6;i+=2){const x=-54+i*18;s+=`<path d="M${x} -26 h18 l-.7 22 h-18 z" fill="${a2}"/>`}
+  s+=PA('M-54 -26 H54 L50 -4 H-50 Z')+W(-38,6,28,22)+R(8,4,26,32,'#8fb2c8',3,3);
+  return s+(g?sign(g,-44):'');
+}
+const house=(body,roof,big)=>{const k=big?1:.85;return `<g transform="scale(${k})">${R(18,-58,12,26,'#c0604f',2,3)}${R(-46,-18,92,58,body)}${PA('M-58 -14 L0 -62 L58 -14 Z',roof)}${W(-36,-4,22,18)}${W(14,-4,22,18)}${R(-11,12,22,28,'#c0604f',3,3)}</g>`};
+const grid=(x0,y0,cols,rows,dx,dy,w=12,h=12)=>{let s='';for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)s+=W(x0+c*dx,y0+r*dy,w,h);return s};
+
+/* ---------- 貼紙種類 ---------- */
+const CATS=[['食','#d4912a'],['衣','#c76b98'],['住','#b25b4c'],['行','#5b8db8'],['育','#8a6bb0'],['樂','#5f8f52'],['醫療','#d9534f'],['工作','#7a766f'],['其他','#a0603a']];
+const T={
+  home:{n:'可涵的家',c:'住',d:()=>house('#efe3c8','#7fa3bb',1),fixed:1},
+  market:{n:'傳統市場',c:'食',d:()=>R(-50,0,100,36,'#f0d9a8')+PA('M-40 -2 V30 M0 -6 V30 M40 -2 V30','none',3)+PA('M-58 0 Q-40 -34 -22 0 Z','#e07a5f')+PA('M-18 -4 Q0 -40 18 -4 Z','#e9a23b')+PA('M22 0 Q40 -34 58 0 Z','#7fa3bb')+[[-30,'#6a9a5b'],[-12,'#e9a23b'],[12,'#c0604f'],[30,'#6a9a5b']].map(([x,c])=>C(x,18,8,c,3)).join('')},
+  super:{n:'超市',c:'食',d:()=>R(-58,-22,116,58,'#e9f0df')+R(-60,-40,120,22,'#5f8f52')+W(-48,-6,40,26)+W(8,-6,40,26)+R(-12,10,24,26,'#8fb2c8',3,3)+sign(G.cart,-58)},
+  conv:{n:'便利商店',c:'食',d:()=>shop('#eef3f7','#5b8db8','#fffdf8',G.t24)},
+  brunch:{n:'早午餐店',c:'食',d:()=>shop('#f6ead0','#c0604f','#fffdf8',G.cup)},
+  rest:{n:'餐廳',c:'食',d:()=>shop('#f7ecd6','#e9a23b','#fffdf8',G.bowl)},
+  mall:{n:'大賣場',c:'食',d:()=>R(-64,-28,128,64,'#dfe8ee')+R(-66,-46,132,22,'#d4912a')+W(-54,-12,34,22)+W(20,-12,34,22)+R(-16,6,32,30,'#8fb2c8',3,3)+sign(G.cart,-62)},
+  cloth:{n:'服飾店',c:'衣',d:()=>shop('#f9eef0','#c76b98','#fffdf8',G.shirt)},
+  rel:{n:'親戚家',c:'住',d:()=>house('#f3e6cf','#c0604f')},
+  friend:{n:'朋友家',c:'住',d:()=>house('#f3e6cf','#6a9a5b')},
+  train:{n:'火車站',c:'行',d:()=>R(-62,-12,124,48,'#e9dcc4')+PA('M-70 -8 L-52 -34 H52 L70 -8 Z','#7d8b9a')+C(0,-21,10,'#fffdf8',3)+PA('M0 -27 V-21 H5','none',2.5)+R(-46,6,22,30,'#8fb2c8',3,3)+R(24,6,22,30,'#8fb2c8',3,3)+R(-11,6,22,30,'#8fb2c8',3,3)},
+  bus:{n:'公車站',c:'行',d:()=>PA('M-34 -14 V32 M30 -14 V32','none',5)+PA('M-44 -24 H40 L34 -10 H-38 Z','#5b8db8')+R(-26,14,48,8,'#c9a27a',3,3)+PA('M50 34 V-30','none',4)+sign(G.bus,-40).replace('translate(0 -40)','translate(50 -40)')},
+  school:{n:'學校',c:'育',d:()=>R(-60,-16,120,52,'#c8664f')+R(-16,-58,32,46,'#c8664f')+PA('M-22 -56 L0 -78 L22 -56 Z','#8a4a3a')+C(0,-38,9,'#fffdf8',3)+grid(-50,-6,2,2,22,20)+grid(24,-6,2,2,22,20)+R(-11,10,22,26,'#8fb2c8',3,3)},
+  anqin:{n:'安親班',c:'育',d:()=>shop('#f6e7b4','#d4912a','#fffdf8',G.pencil)},
+  cram:{n:'補習班',c:'育',d:()=>R(-40,-46,80,82,'#e4dff0')+grid(-28,-34,3,3,20,20)+R(-10,14,20,22,'#8fb2c8',3,3)+sign(G.book,-62)},
+  lib:{n:'圖書館',c:'育',d:()=>R(-58,26,116,10,'#e8e2d4',3)+R(-54,-14,108,10,'#e8e2d4',3)+[-44,-18,8,34].map(x=>R(x,-4,10,30,'#fffdf8',2,3)).join('')+PA('M-62 -14 L0 -48 L62 -14 Z','#cfc6b2')+`<g transform="translate(0 -26) scale(.8)">${G.book}</g>`},
+  park:{n:'公園',c:'樂',d:()=>`<ellipse cx="0" cy="6" rx="64" ry="40" fill="#b6d49a" stroke="${K}" stroke-width="4"/>`+[[-38,0],[-14,-16],[36,-6],[28,22],[-34,24]].map(([x,y])=>R(x-3,y,6,14,'#8a6b4f',1,2.5)+C(x,y-6,13,'#6a9a5b',3)).join('')+PA('M-4 30 L8 2 L20 2 L32 30','none',5).replace(K,'#c0604f')+PA('M8 2 V30','none',3)},
+  center:{n:'活動中心',c:'樂',d:()=>R(-44,-50,88,86,'#d0745e')+grid(-32,-38,3,2,24,22,16,14)+R(-12,10,24,26,'#8fb2c8',3,3)},
+  cinema:{n:'電影院',c:'樂',d:()=>R(-50,-30,100,66,'#4a4a5a')+R(-56,-46,112,22,'#e9a23b')+[-40,-24,-8,8,24,40].map(x=>`<circle cx="${x}" cy="-35" r="3" fill="#fffdf8"/>`).join('')+R(-14,8,28,28,'#c0604f',3,3)+sign(G.film,-64)},
+  field:{n:'運動場',c:'樂',d:()=>`<ellipse cx="0" cy="0" rx="64" ry="40" fill="#c0604f" stroke="${K}" stroke-width="4"/><ellipse cx="0" cy="0" rx="48" ry="26" fill="#8fc07a" stroke="${K}" stroke-width="3"/>`+PA('M0 -26 V26','none',3).replace(K,'#fffdf8')},
+  clinic:{n:'診所',c:'醫療',d:()=>R(-44,-28,88,64,'#fffdf8')+R(-48,-40,96,14,'#8fb2c8')+W(-34,-12,24,18)+W(10,-12,24,18)+R(-11,10,22,26,'#8fb2c8',3,3)+sign(G.cross,-58)},
+  hosp:{n:'醫院',c:'醫療',d:()=>R(-56,-56,112,92,'#fffdf8')+grid(-44,-44,4,3,24,22,14,14)+R(-14,12,28,24,'#8fb2c8',3,3)+sign(G.cross,-74)},
+  company:{n:'公司',c:'工作',d:()=>R(-38,-70,76,106,'#a9b6c1')+grid(-28,-60,3,4,20,20,13,13)+R(-12,18,24,18,'#5b8db8',3,3)+sign(G.brief,-88)},
+  client:{n:'客戶公司',c:'工作',d:()=>R(-36,-46,72,82,'#c9d4dc')+grid(-26,-36,3,3,19,19,12,12)+R(-11,18,22,18,'#5b8db8',3,3)+sign(G.brief,-64)},
+  temple:{n:'廟',c:'其他',d:()=>R(-50,-4,100,40,'#e9c9a0')+[-40,28].map(x=>R(x,-2,12,38,'#c0504a',2,3)).join('')+R(-13,10,26,26,'#c0504a',3,3)+PA('M-66 -2 Q-56 -12 -48 -28 H48 Q56 -12 66 -2 Q40 -8 0 -8 Q-40 -8 -66 -2 Z','#c0504a')+PA('M-30 -28 Q0 -40 30 -28','none',4)+C(0,-36,6,'#e9a23b',3)},
+  church:{n:'教會',c:'其他',d:()=>R(-40,-14,80,50,'#f3ede2')+PA('M-48 -10 L0 -44 L48 -10 Z','#7fa3bb')+R(-14,-74,28,40,'#f3ede2',3)+PA('M-18 -72 L0 -92 L18 -72 Z','#7fa3bb')+PA('M0 -110 V-92 M-7 -104 H7','none',4)+PA('M-8 -56 Q0 -66 8 -56 V-44 H-8 Z','#d6e6ee',3)+PA('M-12 36 V14 Q0 2 12 14 V36','#c0604f',3)+W(-32,4,12,16)+W(20,4,12,16)}
+};
+const CC=Object.fromEntries(CATS);
+
+/* ---------- 角色 ---------- */
+const PEOPLE=[
+  {id:'gpa',n:'爺爺',b:'爺',role:'已退休',c:'#5f8f52',side:'top'},
+  {id:'mom',n:'媽媽',b:'媽',role:'在家工作',c:'#c76b98',side:'right'},
+  {id:'kh',n:'可涵',b:'涵',role:'國小六年級',c:'#d4912a',side:'bottom'},
+  {id:'dad',n:'爸爸',b:'爸',role:'業務員',c:'#4f7fae',side:'left'}
+];
+const TRANS=['走路','腳踏車','機車','汽車'];
+const SZ=[.8,1,1.25];
+
+/* ---------- 狀態 ---------- */
+let uid=1;
+const mk=(t,x,y,n)=>({id:'s'+(uid++),t,x,y,n:n||T[t].n});
+function blankState(){return{stk:[mk('home',800,540)],who:Object.fromEntries(PEOPLE.map(p=>[p.id,{pl:[],show:true,tr:'走路'}])),size:1}}
+function demoState(){
+  const s=[['home',800,540],['center',650,570],['park',710,350],['market',890,350],['brunch',1000,620],['super',610,890],['school',400,560],['anqin',420,850],['company',1260,560],['client',1330,870,'客戶公司 A'],['client',1300,240,'客戶公司 B'],['clinic',1130,850],['conv',830,870],['train',215,840],['temple',1120,300],['lib',420,290]].map(a=>mk(...a));
+  const id=n=>s.find(x=>x.n===n).id;
+  return{stk:s,size:1,who:{
+    gpa:{pl:[id('公園'),id('傳統市場'),id('活動中心')],show:false,tr:'走路'},
+    mom:{pl:[id('早午餐店'),id('超市')],show:false,tr:'機車'},
+    kh:{pl:[id('學校'),id('安親班'),id('公園')],show:false,tr:'走路'},
+    dad:{pl:[id('公司'),id('客戶公司 A'),id('客戶公司 B')],show:false,tr:'汽車'}}};
+}
+let S=null,mark=null,sel=null;
+const undoStack=[];
+const snap=()=>JSON.stringify({stk:S.stk,who:S.who,size:S.size});
+function load(o){
+  if(!o||!Array.isArray(o.stk)||!o.who)return false;
+  S={stk:o.stk.filter(x=>x&&T[x.t]).map(x=>({id:String(x.id),t:x.t,x:+x.x||800,y:+x.y||500,n:String(x.n||T[x.t].n)})),who:{},size:[0,1,2].includes(o.size)?o.size:1};
+  if(!S.stk.some(x=>x.t==='home'))S.stk.unshift(mk('home',800,540));
+  PEOPLE.forEach(p=>{const w=o.who[p.id]||{};S.who[p.id]={pl:(w.pl||[]).map(String).filter(i=>S.stk.some(x=>x.id===i)),show:w.show!==false,tr:TRANS.includes(w.tr)?w.tr:'走路'}});
+  uid=Math.max(uid,...S.stk.map(x=>+x.id.slice(1)||0))+1;
+  return true;
+}
+function save(){try{localStorage.setItem('kh-town-v1',snap())}catch(e){}}
+function push(){undoStack.push(snap());if(undoStack.length>60)undoStack.shift()}
+const find=id=>S.stk.find(x=>x.id===id);
+const home=()=>S.stk.find(x=>x.t==='home');
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+
+/* ---------- 底圖 ---------- */
+function road(d,w=48){return`<path d="${d}" fill="none" stroke="${K}" stroke-width="${w+8}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#f7f0e1" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`+(w>30?`<path d="${d}" fill="none" stroke="#d8cdb6" stroke-width="3" stroke-dasharray="16 16"/>`:'')}
+const zebra=(x,y,v)=>{let s='';for(let i=-2;i<=2;i++)s+=v?`<rect x="${x+i*9-3}" y="${y-12}" width="5" height="24" fill="#fffdf8" stroke="${K}" stroke-width="1"/>`:`<rect x="${x-12}" y="${y+i*9-3}" width="24" height="5" fill="#fffdf8" stroke="${K}" stroke-width="1"/>`;return s};
+const bridge=(x,y)=>`<rect x="${x-34}" y="${y-30}" width="68" height="60" fill="#f7f0e1" stroke="${K}" stroke-width="4" rx="4"/><path d="M${x-34} ${y-30} V${y+30} M${x+34} ${y-30} V${y+30}" stroke="#a0603a" stroke-width="8"/>`;
+const field=(x,y,w,h)=>{let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#cfe0a6" stroke="${K}" stroke-width="3"/>`;for(let i=x+14;i<x+w-6;i+=16)s+=`<path d="M${i} ${y+8} V${y+h-8}" stroke="#8fb06a" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 6"/>`;return s};
+const tree=(x,y,r=13)=>`<rect x="${x-2.5}" y="${y}" width="5" height="12" fill="#8a6b4f"/><circle cx="${x}" cy="${y-4}" r="${r}" fill="#7fa86a" stroke="${K}" stroke-width="3"/>`;
+const RIVER='M150 150 C420 190 520 90 800 110 S1200 70 1462 90';
+$('bg').innerHTML=[
+  `<rect width="1600" height="1000" fill="#efe6cf"/>`,
+  ...[[420,170,140,60],[980,200,150,60],[700,960,170,50],[1250,700,120,50],[380,700,100,40],[860,420,90,30]].map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#dfe6c4"/>`),
+  field(170,230,110,150),field(170,470,110,130),
+  `<path d="M1460 0 Q1430 200 1472 400 Q1505 600 1452 800 Q1430 900 1462 1000 H1600 V0 Z" fill="#a8cde0" stroke="${K}" stroke-width="4"/>`,
+  ...[140,380,620,860].map(y=>`<path d="M1500 ${y} q12 -10 24 0 t24 0" fill="none" stroke="#fffdf8" stroke-width="4" stroke-linecap="round"/>`),
+  `<path d="M0 0 H150 Q118 110 160 220 Q112 330 150 460 Q104 600 152 740 Q112 880 140 1000 H0 Z" fill="#a7c18e" stroke="${K}" stroke-width="4"/>`,
+  ...[[60,90],[90,300],[50,520],[95,700],[55,900]].map(([x,y])=>`<path d="M${x-40} ${y+26} L${x} ${y-30} L${x+40} ${y+26}" fill="#93b07c" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`),
+  `<path d="${RIVER}" fill="none" stroke="${K}" stroke-width="40" stroke-linecap="round"/><path d="${RIVER}" fill="none" stroke="#a8cde0" stroke-width="32" stroke-linecap="round"/>`,
+  road('M700 420 V700',26),road('M880 420 V1000',26),road('M1200 420 V1000',26),road('M300 560 H560',26),road('M1040 560 H1400',26),road('M560 860 H1040',26),road('M560 270 H1040',26),road('M300 290 H560',26),
+  road('M150 420 H1400'),road('M150 700 H1400'),road('M560 40 V1000'),road('M1040 40 V1000'),
+  road('M1395 20 Q1375 260 1405 480 Q1435 720 1395 1000'),
+  road('M1040 700 L1240 860 Q1300 905 1395 900',34),
+  bridge(560,128),bridge(1040,96),bridge(1392,92),
+  `<circle cx="1040" cy="700" r="46" fill="#f7f0e1" stroke="${K}" stroke-width="4"/><circle cx="1040" cy="700" r="22" fill="#9cc47f" stroke="${K}" stroke-width="3"/>`,
+  zebra(560,370,1),zebra(560,470,1),zebra(560,650,1),zebra(1040,370,1),zebra(510,420,0),zebra(610,700,0),
+  `<path d="M300 0 V1000" stroke="${K}" stroke-width="14"/><path d="M300 0 V1000" stroke="#fffdf8" stroke-width="7" stroke-dasharray="18 14"/>`,
+  ...[[640,360],[480,370],[760,470],[1100,480],[1340,640],[650,950],[960,640],[480,650],[1110,940],[1360,380],[470,960],[990,370]].map(([x,y])=>tree(x,y,11))
+].join('');
+
+/* ---------- 貼紙 ---------- */
+const tf=s=>`translate(${s.x.toFixed(1)} ${s.y.toFixed(1)}) scale(${SZ[S.size]})`;
+function stkSVG(s){
+  const t=T[s.t],name=s.n,w=Math.max(80,[...name].length*23+30);
+  const who=PEOPLE.filter(p=>S.who[p.id].pl.includes(s.id));
+  const dots=who.map((p,i)=>{const x=(i-(who.length-1)/2)*30;return`<g transform="translate(${x} 96)">${C(0,0,13,p.c,3)}<text y="6" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">${p.b}</text></g>`}).join('');
+  const hm=s.t==='home';
+  return`<g class="stk${sel===s.id?' sel':''}" data-id="${esc(s.id)}" transform="${tf(s)}"><rect class="ring" x="-78" y="-100" width="156" height="${who.length?218:190}" rx="22" fill="none" stroke="#e9a23b" stroke-width="5" stroke-dasharray="12 8"/><rect x="-78" y="-100" width="156" height="190" fill="transparent"/>${t.d()}<g transform="translate(0 50)"><rect x="${-w/2}" y="0" width="${w}" height="38" rx="19" fill="${hm?K:'#fffdf8'}" stroke="${K}" stroke-width="3"/><rect x="${-w/2+10}" y="14" width="10" height="10" rx="5" fill="${CC[t.c]}" ${hm?'stroke="#fff" stroke-width="2"':''}/><text x="8" y="27" text-anchor="middle" font-size="23" font-weight="900" fill="${hm?'#fff':K}">${esc(name)}</text></g>${dots}</g>`;
+}
+function renderStk(){$('stks').innerHTML=S.stk.map(stkSVG).join('')}
+
+/* ---------- 生活圈形狀 ---------- */
+function hull(P){
+  const p=[...new Map(P.map(q=>[Math.round(q[0])+','+Math.round(q[1]),q])).values()].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  if(p.length<3)return p;
+  const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  const lo=[],up=[];
+  for(const q of p){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}
+  for(const q of p.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}
+  return lo.slice(0,-1).concat(up.slice(0,-1));
+}
+function blob(P,r){
+  let h=hull(P);const f=v=>v.toFixed(1);
+  if(h.length===1)return`M${f(h[0][0]-r)} ${f(h[0][1])} a${r} ${r} 0 1 0 ${2*r} 0 a${r} ${r} 0 1 0 ${-2*r} 0 Z`;
+  let A=0;for(let i=0;i<h.length;i++){const a=h[i],b=h[(i+1)%h.length];A+=a[0]*b[1]-b[0]*a[1]}
+  if(A<0)h=h.reverse();
+  const m=h.length,N=h.map((a,i)=>{const b=h[(i+1)%m],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;return[dy/L,-dx/L]});
+  const pt=(i,n)=>[h[i][0]+r*n[0],h[i][1]+r*n[1]];
+  let s0=pt(0,N[m-1]),d=`M${f(s0[0])} ${f(s0[1])}`;
+  for(let i=0;i<m;i++){const a=pt(i,N[i]),b=pt((i+1)%m,N[i]);d+=` A${r} ${r} 0 0 1 ${f(a[0])} ${f(a[1])} L${f(b[0])} ${f(b[1])}`}
+  return d+' Z';
+}
+function area(P){const h=hull(P);let A=0;for(let i=0;i<h.length;i++){const a=h[i],b=h[(i+1)%h.length];A+=a[0]*b[1]-b[0]*a[1]}return Math.abs(A)}
+function drawShapes(){
+  const hm=home(),hp=[hm.x,hm.y+10],r=78*SZ[S.size];
+  const list=PEOPLE.filter(p=>S.who[p.id].show&&S.who[p.id].pl.length).map(p=>{const P=[hp,...S.who[p.id].pl.map(find).filter(Boolean).map(s=>[s.x,s.y+10])];return{p,P,a:area(P)}}).sort((a,b)=>b.a-a.a);
+  $('shapes').innerHTML=list.map(o=>`<path d="${blob(o.P,r)}" fill="${o.p.c}" fill-opacity="${mark===o.p.id?.24:.14}" stroke="${o.p.c}" stroke-width="${mark===o.p.id?7:5}" stroke-linejoin="round"/>`).join('');
+  const k=SZ[S.size],boxes=S.stk.map(s=>[s.x-72*k,s.y-100*k,s.x+72*k,s.y+112*k]),placed=[];
+  const ov=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+  $('tags').innerHTML=list.slice().reverse().map(o=>{
+    const t=`${o.p.n}的生活圈・${S.who[o.p.id].tr}`,w=[...t].length*21+32,h=hull(o.P);
+    const cx=h.reduce((a,v)=>a+v[0],0)/h.length,cy=h.reduce((a,v)=>a+v[1],0)/h.length;
+    const vs=[];h.forEach((v,i)=>{const u=h[(i+1)%h.length];vs.push(v,[(v[0]+u[0])/2,(v[1]+u[1])/2])});
+    let best=null;
+    vs.forEach(v=>{let dx=v[0]-cx,dy=v[1]-cy;const L=Math.hypot(dx,dy);if(L<1){dx=0;dy=-1}else{dx/=L;dy/=L}
+      [r+26,r+70].forEach(g=>{const x=v[0]+dx*g+dx*w*.35,y=v[1]+dy*g+dy*14;const R=[x-w/2,y-20,x+w/2,y+20];
+        let sc=boxes.reduce((a,b)=>a+ov(R,b),0)+placed.reduce((a,b)=>a+4*ov(R,b),0)+g;
+        if(R[0]<4||R[2]>1596||R[1]<4||R[3]>996)sc+=1e6;
+        if(!best||sc<best.sc)best={sc,x,y,R}})});
+    placed.push(best.R);
+    return`<g transform="translate(${best.x.toFixed(1)} ${best.y.toFixed(1)})"><rect x="${-w/2}" y="-20" width="${w}" height="40" rx="20" fill="${o.p.c}" stroke="${K}" stroke-width="3"/><text y="8" text-anchor="middle" font-size="21" font-weight="900" fill="#fff">${esc(t)}</text></g>`;
+  }).join('');
+  if(mark){const p=PEOPLE.find(x=>x.id===mark);$('spokes').innerHTML=S.who[mark].pl.map(find).filter(Boolean).map(s=>`<line x1="${hm.x}" y1="${hm.y+10}" x2="${s.x}" y2="${s.y+10}" stroke="${p.c}" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round"/>`).join('')}
+  else $('spokes').innerHTML='';
+}
+
+/* ---------- 右側角色 ---------- */
+function renderPeople(){
+  $('people').innerHTML=PEOPLE.map(p=>{const w=S.who[p.id];return`<div class="pc${mark===p.id?' on':''}" style="--c:${p.c}">
+    <button class="hd" data-mark="${p.id}"><span class="bd">${p.b}</span><span class="nm">${p.n}<small>${p.role}</small></span><span class="ct">${mark===p.id?'標記中':w.pl.length+' 個地點'}</span></button>
+    <div class="row2">交通：${TRANS.map(t=>`<button class="${w.tr===t?'on':''}" data-tr="${p.id}|${t}">${t}</button>`).join('')}</div>
+    <div class="row3"><label class="sw"><input type="checkbox" data-show="${p.id}" ${w.show?'checked':''}>顯示生活圈</label><button class="st" data-story="${p.id}">看故事</button></div></div>`}).join('');
+  $('people').querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>setMark(mark===b.dataset.mark?null:b.dataset.mark));
+  $('people').querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{const[id,t]=b.dataset.tr.split('|');push();S.who[id].tr=t;save();renderPeople();drawShapes()});
+  $('people').querySelectorAll('[data-story]').forEach(b=>b.onclick=()=>openStory(b.dataset.story));
+  $('people').querySelectorAll('[data-show]').forEach(b=>b.onchange=()=>{S.who[b.dataset.show].show=b.checked;save();drawShapes()});
+}
+let storyAt=-1;
+function openStory(id){
+  storyAt=PEOPLE.findIndex(p=>p.id===id);const p=PEOPLE[storyAt];
+  $('story').style.setProperty('--c',p.c);$('storyB').textContent=p.b;$('storyT').textContent=`${p.n}的一天`;
+  $('storyI').src=`comics/${p.id}.jpg`;$('storyI').alt=`${p.n}的一天，三格漫畫`;$('story').hidden=false;
+}
+const closeStory=()=>{$('story').hidden=true;storyAt=-1};
+$('storyX').onclick=closeStory;
+$('story').addEventListener('click',e=>{if(e.target.id==='story')closeStory()});
+$('storyP').onclick=()=>openStory(PEOPLE[(storyAt+PEOPLE.length-1)%PEOPLE.length].id);
+$('storyN').onclick=()=>openStory(PEOPLE[(storyAt+1)%PEOPLE.length].id);
+addEventListener('keydown',e=>{if(storyAt<0)return;if(e.key==='Escape')closeStory();if(e.key==='ArrowRight')$('storyN').click();if(e.key==='ArrowLeft')$('storyP').click()});
+function setMark(id){
+  mark=id;setSel(null);
+  const p=PEOPLE.find(x=>x.id===id);
+  $('banner').hidden=!p;
+  if(p){$('banner').style.setProperty('--c',p.c);$('bannerT').textContent=`正在標記${p.n}：點地圖上的地點，加入或取消`;S.who[id].show=true}
+  renderPeople();drawShapes();
+}
+$('bannerX').onclick=()=>setMark(null);
+function setSel(id){
+  sel=id;const s=id&&find(id);
+  $('selBox').hidden=!s;
+  if(s){$('selName').value=s.n;$('del').hidden=s.t==='home';$('dup').hidden=s.t==='home'}
+  document.querySelectorAll('.stk').forEach(g=>g.classList.toggle('sel',g.dataset.id===id));
+}
+let nameSnap=false;
+$('selName').onfocus=()=>{nameSnap=false};
+$('selName').oninput=()=>{const s=find(sel);if(!s)return;if(!nameSnap){push();nameSnap=true}s.n=$('selName').value.slice(0,10)||T[s.t].n;save();renderStk()};
+$('del').onclick=()=>{const s=find(sel);if(!s||s.t==='home')return;push();S.stk=S.stk.filter(x=>x!==s);PEOPLE.forEach(p=>S.who[p.id].pl=S.who[p.id].pl.filter(i=>i!==s.id));setSel(null);save();renderAll()};
+$('dup').onclick=()=>{const s=find(sel);if(!s||s.t==='home')return;push();const n=mk(s.t,Math.min(1540,s.x+70),Math.min(940,s.y+60),s.n);S.stk.push(n);save();renderAll();setSel(n.id)};
+
+/* ---------- 左側貼紙盒 ---------- */
+$('tray').innerHTML=CATS.map(([c,col])=>{const items=Object.entries(T).filter(([k,t])=>t.c===c&&!t.fixed);return items.length?`<h3><i style="background:${col}"></i>${c}</h3><div class="tg">${items.map(([k,t])=>`<div class="ti" data-t="${k}"><svg viewBox="-72 -112 144 152">${t.d()}</svg>${t.n}</div>`).join('')}</div>`:''}).join('')+'<p class="hint">點一下放到地圖中間，或直接拖到地圖上。</p>';
+
+/* ---------- 拖拉 ---------- */
+function mp(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+let drag=null,tdrag=null;
+/* ---------- 縮放與平移 ---------- */
+let VB={x:0,y:0,w:1600,h:1000};
+const zoomOf=()=>1600/VB.w;
+function setVB(){VB.x=clamp(VB.x,0,1600-VB.w);VB.y=clamp(VB.y,0,1000-VB.h);svg.setAttribute('viewBox',`${VB.x.toFixed(2)} ${VB.y.toFixed(2)} ${VB.w.toFixed(2)} ${VB.h.toFixed(2)}`);$('zPct').textContent=Math.round(zoomOf()*100)+'%'}
+function fit(w,h){const r=svg.getBoundingClientRect(),k=Math.min(r.width/w,r.height/h);return{r,k,ox:(r.width-w*k)/2,oy:(r.height-h*k)/2}}
+function toWorld(sx,sy){const f=fit(VB.w,VB.h);return[VB.x+(sx-f.r.left-f.ox)/f.k,VB.y+(sy-f.r.top-f.oy)/f.k]}
+function zoomTo(z,wx,wy,sx,sy){z=clamp(z,1,4);const w=1600/z,h=1000/z,f=fit(w,h);VB={x:wx-(sx-f.r.left-f.ox)/f.k,y:wy-(sy-f.r.top-f.oy)/f.k,w,h};setVB()}
+function zoomCenter(z){const r=svg.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,[wx,wy]=toWorld(cx,cy);zoomTo(z,wx,wy,cx,cy)}
+$('zIn').onclick=()=>zoomCenter(Math.round((zoomOf()+.25)*4)/4);
+$('zOut').onclick=()=>zoomCenter(Math.round((zoomOf()-.25)*4)/4);
+$('zPct').onclick=()=>zoomCenter(1);
+svg.addEventListener('wheel',e=>{e.preventDefault();const[wx,wy]=toWorld(e.clientX,e.clientY);zoomTo(zoomOf()*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)),wx,wy,e.clientX,e.clientY)},{passive:false});
+const pts=new Map();let pinch=null,pan=null;
+function startPinch(){const[a,b]=[...pts.values()],mx=(a.x+b.x)/2,my=(a.y+b.y)/2;pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:zoomOf(),w:toWorld(mx,my)}}
+
+svg.addEventListener('pointerdown',e=>{
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size>=2){
+    if(drag){if(drag.moved&&drag.snap){undoStack.push(drag.snap);save()}if(drag.fromTray){save();renderAll()}drag=null}
+    tdrag=null;pan=null;startPinch();e.preventDefault();return;
+  }
+  const g=e.target.closest('.stk');
+  if(!g){if(!mark)setSel(null);if(zoomOf()>1.001)pan={sx:e.clientX,sy:e.clientY,vb:{...VB},k:fit(VB.w,VB.h).k};return}
+  e.preventDefault();
+  const s=find(g.dataset.id),p=mp(e);
+  g.parentNode.appendChild(g);
+  drag={s,g,dx:p.x-s.x,dy:p.y-s.y,sx:e.clientX,sy:e.clientY,moved:false,snap:snap()};
+});
+$('tray').addEventListener('pointerdown',e=>{const it=e.target.closest('.ti');if(!it)return;e.preventDefault();tdrag={t:it.dataset.t,sx:e.clientX,sy:e.clientY,made:null}});
+addEventListener('pointermove',e=>{
+  if(pts.has(e.pointerId))pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&pts.size>=2){const[a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y);zoomTo(pinch.z*d/pinch.d,pinch.w[0],pinch.w[1],(a.x+b.x)/2,(a.y+b.y)/2);return}
+  if(pan){VB.x=pan.vb.x-(e.clientX-pan.sx)/pan.k;VB.y=pan.vb.y-(e.clientY-pan.sy)/pan.k;setVB();return}
+  if(tdrag&&!tdrag.made&&Math.hypot(e.clientX-tdrag.sx,e.clientY-tdrag.sy)>10){
+    push();const p=mp(e),s=mk(tdrag.t,p.x,p.y);S.stk.push(s);renderStk();
+    const g=$('stks').lastElementChild;tdrag.made=s;drag={s,g,dx:0,dy:0,sx:0,sy:0,moved:true,snap:null,fromTray:true};
+  }
+  if(!drag)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<9)return;
+  drag.moved=true;const p=mp(e);
+  drag.s.x=clamp(p.x-drag.dx,40,1560);drag.s.y=clamp(p.y-drag.dy,60,930);
+  drag.g.setAttribute('transform',tf(drag.s));drawShapes();
+});
+function endDrag(e){
+  pts.delete(e.pointerId);pan=null;
+  if(pinch){if(pts.size<2)pinch=null;drag=null;return}
+  if(tdrag&&!tdrag.made){const t=tdrag.t;tdrag=null;if(e.type==='pointercancel')return;push();const n=S.stk.filter(x=>x.t!=='home').length;const s=mk(t,800+((n*97)%400)-200,540+((n*61)%240)-120);S.stk.push(s);save();renderAll();setSel(s.id);toast(`已加入「${s.n}」，拖到想放的位置`);return}
+  if(!drag){tdrag=null;return}
+  const d=drag;drag=null;
+  if(d.fromTray){tdrag=null;const r=svg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){S.stk=S.stk.filter(x=>x!==d.s);undoStack.pop();renderAll();return}save();renderAll();if(!mark)setSel(d.s.id);return}
+  if(d.moved){if(d.snap){undoStack.push(d.snap);if(undoStack.length>60)undoStack.shift()}save();return}
+  if(e.type==='pointercancel')return;
+  if(mark){
+    if(d.s.t==='home'){toast('家是每個人的生活圈中心，一定會包含在內');return}
+    push();const pl=S.who[mark].pl,i=pl.indexOf(d.s.id);
+    if(i>=0)pl.splice(i,1);else pl.push(d.s.id);
+    save();renderStk();renderPeople();drawShapes();
+  }else setSel(d.s.id);
+}
+addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
+
+/* ---------- 上方按鈕 ---------- */
+function renderSizes(){$('sizes').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.s===S.size))}
+$('sizes').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.size=+b.dataset.s;save();renderAll()});
+$('undo').onclick=()=>{const u=undoStack.pop();if(!u){toast('沒有可以復原的步驟');return}load(JSON.parse(u));save();setMark(mark&&S.who[mark]?mark:null);renderAll()};
+function armed(btn,label,fn){let t=0;btn.onclick=()=>{if(Date.now()-t>3000){t=Date.now();btn.textContent='再按一次確定';setTimeout(()=>btn.textContent=label,3000);return}t=0;btn.textContent=label;fn()}}
+armed($('demo'),'範例小鎮',()=>{push();uid=1;S=demoState();save();setMark(null);renderAll()});
+armed($('blank'),'只留家',()=>{push();uid=1;S=blankState();save();setMark(null);renderAll()});
+$('showAll').onclick=()=>{PEOPLE.forEach(p=>S.who[p.id].show=true);save();renderPeople();drawShapes()};
+$('hideAll').onclick=()=>{PEOPLE.forEach(p=>S.who[p.id].show=false);save();renderPeople();drawShapes()};
+
+function renderAll(){renderStk();renderPeople();drawShapes();renderSizes();setSel(sel&&find(sel)?sel:null)}
+
+/* ---------- 啟動 ---------- */
+function start(d){
+  let ok=false;
+  if(d&&d.stk)ok=load(d);
+  if(!ok){try{ok=load(JSON.parse(localStorage.getItem('kh-town-v1')||'null'))}catch(e){}}
+  if(!ok)S=blankState();
+  renderAll();
+}
+window.claude?.hot?.snapshot?.(()=>JSON.parse(snap()));
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??null);
+/* =========================================================
+   首頁與分頁
+   ========================================================= */
+function route(){
+  const v=(location.hash||'#home').slice(1);const ok=['home','town','quiz'].includes(v)?v:'home';
+  ['home','town','quiz'].forEach(k=>$('v'+k[0].toUpperCase()+k.slice(1)).classList.toggle('on',k===ok));
+  if(ok==='quiz')renderQ();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();const v=b.dataset.go;if(location.hash==='#'+v)route();else location.hash=v});
+addEventListener('hashchange',route);
+
+/* =========================================================
+   關卡一：問答
+   ========================================================= */
+const QS=[
+  {t:'tf',q:'每個人的生活圈範圍都相同。',a:false,e:'每個人的居住地點、交通工具、職業和興趣不同，生活圈也不一樣。'},
+  {t:'tf',q:'日常生活會進行各種活動，這些地點涵蓋的空間範圍就是個人的生活圈。',a:true,e:'生活圈就是人為了生活需要而活動的範圍。'},
+  {t:'tf',q:'人們只會利用住家附近的醫療資源。',a:false,e:'需要的時候，人們也會到比較遠的大醫院看病。'},
+  {t:'tf',q:'生活圈擴大會為人們帶來更多的選擇。',a:true,e:'能到更遠的地方購物、看病、休閒，選擇就變多了。'},
+  {t:'tf',q:'學生的生活圈除了住家和學校，也可能包含商店、公園等地點。',a:true,e:'放學後和假日會去的地方，也都在生活圈裡。'},
+  {t:'mc',q:'下列哪一種情況最可能使一個人的生活圈發生改變？',o:['每天到學校上課','經常閱讀課外讀物','從都市返鄉從事養殖漁業','晚餐後到公園散步'],a:2,e:'返鄉後，住的地方和工作都變了，常去的地方也跟著改變。'},
+  {t:'mc',q:'昱婷平日在早餐店吃早餐，之後到學校上課，放學後會到圖書館念書再回家。這些活動地點的構成稱為何者？',o:['行政區','生活圈','商業化','世界觀'],a:1,e:'這些日常活動地點涵蓋的範圍，就是昱婷的生活圈。'},
+  {t:'tf',q:'搬家造成的生活圈改變需要一點時間適應。',a:true,e:'到了新環境，要重新認識路線、商店和朋友。'},
+  {t:'tf',q:'生活圈改變要適應很麻煩，不改變最好。',a:false,e:'新的生活環境也會帶來新的機會和朋友，讓我們看到更大的世界。'},
+  {t:'match',q:'下列人們的日常活動範圍，是因為什麼條件而產生差異？把敘述和相對的因素連起來。',L:['開汽車的爸爸與騎摩托車的王叔叔','假日喜歡看電影的姐姐與熱愛爬山的同學','住在學校旁邊的雅貞與住在山上的爺爺','在家創作的作家與四處拜訪客戶的業務'],R:['甲、職業','乙、休閒娛樂','丙、運輸工具','丁、居住地點'],a:[2,1,3,0],e:'交通工具、休閒興趣、住的地方和工作不同，生活圈就會不一樣。'},
+  {t:'tf',q:'有一位曾在新竹園區工作的青年，後來回到屏東從事養殖漁業，生活的地方從都市變成鄉村，他的生活圈變小了。',a:false,e:'我們只知道他住的地方和工作改變了，不能直接判斷生活圈變小。比較像是生活圈「移動」到了新的地方。'}
+];
+const NUM=['①','②','③','④'];
+let qi=0,QA=QS.map(()=>null),mLinks=[null,null,null,null],mPick=null,showKey=false;
+const isRight=(q,a)=>q.t==='match'?a&&a.every((v,i)=>v===q.a[i]):a===q.a;
+function dots(){$('qDots').innerHTML=QS.map((q,i)=>`<i class="${i===qi?'cur':QA[i]===null?'':isRight(q,QA[i])?'ok':'no'}"></i>`).join('')}
+function fb(q,a){
+  const ok=isRight(q,a);let key='';
+  if(q.t==='tf')key=q.a?'○':'╳';
+  if(q.t==='mc')key=NUM[q.a]+' '+q.o[q.a];
+  return`<div class="fb ${ok?'ok':'no'}"><b>${ok?'答對了！':'再想想'}</b>${!ok&&key?'正確答案是 '+key+'。':''}${q.e}</div>`;
+}
+function nav(){return`<div class="qnav"><button id="qPrev" ${qi===0?'disabled style="visibility:hidden"':''}>← 上一題</button><button class="pri" id="qNext">${qi===QS.length-1?'看成績 →':'下一題 →'}</button></div>`}
+function renderQ(){
+  dots();
+  if(qi>=QS.length){
+    const n=QS.filter((q,i)=>isRight(q,QA[i])).length;
+    $('qCard').className='card qc end';
+    $('qCard').innerHTML=`<p class="qq">闖關完成！</p><div class="sc">${n}<small> / ${QS.length}</small></div><p class="qq" style="font-size:26px">${n===QS.length?'全部答對，太厲害了！':n>=8?'很棒！再看看答錯的題目。':'回頭看看答錯的題目，再挑戰一次！'}</p><div class="qnav" style="justify-content:center"><button class="thinkbtn" id="qThink">延伸思考：生活圈有好壞嗎？</button><button id="qAgain" class="pri">再玩一次</button><button data-go="home">回首頁</button></div>`;
+    $('qThink').onclick=()=>$('pic').hidden=false;
+    $('qAgain').onclick=()=>{qi=0;QA=QS.map(()=>null);mLinks=[null,null,null,null];renderQ()};
+    return;
+  }
+  const q=QS[qi],a=QA[qi],done=a!==null;
+  $('qCard').className='card qc';
+  let body='';
+  if(q.t==='tf')body=`<div class="tf"><button class="o${done&&q.a===true?' right':''}${done&&a===true&&!q.a?' wrong':''}" data-v="1" ${done?'disabled':''} aria-label="對">○</button><button class="x${done&&q.a===false?' right':''}${done&&a===false&&q.a?' wrong':''}" data-v="0" ${done?'disabled':''} aria-label="錯">╳</button></div>`;
+  if(q.t==='mc')body=`<div class="mc">${q.o.map((o,i)=>`<button data-v="${i}" class="${done&&i===q.a?'right':''}${done&&i===a&&a!==q.a?' wrong':''}" ${done?'disabled':''}><span>${NUM[i]}</span>${esc(o)}</button>`).join('')}</div>`;
+  if(q.t==='match'){
+    if(done)mLinks=a.slice();
+    body=`<div class="mt" id="mt"><svg id="mSvg"></svg>${q.L.map((l,i)=>`<button class="ml" data-l="${i}" style="grid-row:${i+1}" ${done?'disabled':''}>(${i+1}) ${esc(l)}<i></i></button>`).join('')}${q.R.map((r,i)=>`<button class="mr" data-r="${i}" style="grid-row:${i+1}" ${done?'disabled':''}><i></i><b>${esc(r)}</b></button>`).join('')}</div>`+(done?'':`<div class="qnav" style="justify-content:center"><button class="pri" id="mCheck" ${mLinks.every(v=>v!==null)?'':'disabled'}>檢查答案</button><button id="mClear">清除重連</button></div>`);
+  }
+  const tag=q.t==='tf'?'是非題':q.t==='mc'?'選擇題':'連連看';
+  $('qCard').innerHTML=`<div class="qn"><span>第 ${qi+1} 題</span>${tag}</div><p class="qq">${esc(q.q)}</p>${body}${done?fb(q,a):''}${done?`<div class="qnav" style="justify-content:center">${q.t==='match'&&!isRight(q,a)?`<button id="mKey">${showKey?'看我的連線':'看正確連線'}</button>`:''}<button id="qRedo">重答這題</button></div>`:''}${nav()}`;
+  $('qCard').querySelectorAll('.tf button').forEach(b=>b.onclick=()=>{QA[qi]=b.dataset.v==='1';renderQ()});
+  $('qCard').querySelectorAll('.mc button').forEach(b=>b.onclick=()=>{QA[qi]=+b.dataset.v;renderQ()});
+  if(q.t==='match'){
+    $('qCard').querySelectorAll('.ml').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;if(mPick&&mPick.r!==undefined){link(i,mPick.r)}else mPick={l:i};renderQ()});
+    $('qCard').querySelectorAll('.mr').forEach(b=>b.onclick=()=>{const j=+b.dataset.r;if(mPick&&mPick.l!==undefined){link(mPick.l,j)}else mPick={r:j};renderQ()});
+    if($('mCheck'))$('mCheck').onclick=()=>{QA[qi]=mLinks.slice();mPick=null;showKey=false;renderQ()};
+    if($('mClear'))$('mClear').onclick=()=>{mLinks=[null,null,null,null];mPick=null;renderQ()};
+    if($('mKey'))$('mKey').onclick=()=>{showKey=!showKey;renderQ()};
+    if(mPick){const s=mPick.l!==undefined?`.ml[data-l="${mPick.l}"]`:`.mr[data-r="${mPick.r}"]`;const e=$('qCard').querySelector(s);if(e)e.classList.add('sel')}
+    requestAnimationFrame(drawM);
+  }
+  if($('qRedo'))$('qRedo').onclick=()=>{QA[qi]=null;if(q.t==='match')mLinks=[null,null,null,null];mPick=null;showKey=false;renderQ()};
+  $('qNext').onclick=()=>{qi++;mPick=null;showKey=false;if(qi<QS.length&&QS[qi].t==='match'&&QA[qi]===null)mLinks=[null,null,null,null];renderQ()};
+  if($('qPrev'))$('qPrev').onclick=()=>{if(qi>0){qi--;mPick=null;showKey=false;renderQ()}};
+}
+function link(l,r){mLinks=mLinks.map(v=>v===r?null:v);mLinks[l]=r;mPick=null}
+function drawM(){
+  const mt=$('mt');if(!mt)return;const q=QS[qi],box=mt.getBoundingClientRect(),done=QA[qi]!==null;
+  const pos=(sel)=>{const e=mt.querySelector(sel+' i');if(!e)return null;const r=e.getBoundingClientRect();return[r.left+r.width/2-box.left,r.top+r.height/2-box.top]};
+  const links=done&&showKey?q.a:mLinks;
+  $('mSvg').innerHTML=links.map((r,l)=>{if(r===null)return'';const a=pos(`.ml[data-l="${l}"]`),b=pos(`.mr[data-r="${r}"]`);if(!a||!b)return'';
+    const c=!done?'#4f7fae':(showKey||q.a[l]===r)?'#3f8a3a':'#c0504a';
+    return`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="7" stroke-linecap="round" ${done&&!showKey&&q.a[l]!==r?'stroke-dasharray="14 10"':''}/>`}).join('');
+}
+addEventListener('resize',()=>{if($('mt'))drawM()});
+
+$('picX').onclick=()=>$('pic').hidden=true;$('pic').addEventListener('click',e=>{if(e.target.id==='pic')$('pic').hidden=true});
+/* ---------- 關卡：重新開始 ---------- */
+(()=>{let t=0;const b=$('qRestart');b.onclick=()=>{if(Date.now()-t>3000){t=Date.now();b.textContent='再按一次確定';setTimeout(()=>b.textContent='重新開始',3000);return}t=0;b.textContent='重新開始';qi=0;QA=QS.map(()=>null);mLinks=[null,null,null,null];mPick=null;showKey=false;renderQ()}})();
+
+/* ---------- 抽籤（抽過不重複） ---------- */
+(()=>{
+  let N=26,left=[],used=[],busy=false;
+  try{const v=+localStorage.getItem('kh-lotN');if(v>=2&&v<=60)N=v}catch(e){}
+  $('lotN').value=N;
+  const reset=()=>{left=Array.from({length:N},(_,i)=>i+1);used=[];$('lotNum').textContent='？';$('lotList').innerHTML='';$('lotInfo').textContent='抽過的號碼不會再抽到'};
+  reset();
+  document.addEventListener('click',e=>{if(e.target.closest('[data-lot]'))$('lot').hidden=false});
+  $('lotX').onclick=()=>$('lot').hidden=true;
+  $('lot').addEventListener('click',e=>{if(e.target.id==='lot')$('lot').hidden=true});
+  $('lotRs').onclick=reset;
+  $('lotN').onchange=()=>{const v=Math.round(+$('lotN').value);if(v>=2&&v<=60){N=v;try{localStorage.setItem('kh-lotN',N)}catch(e){}reset()}else $('lotN').value=N};
+  $('lotGo').onclick=()=>{
+    if(busy)return;if(!left.length){$('lotInfo').textContent=N+' 個號碼都抽完了！按「全部重來」再開始';return}
+    busy=true;$('lotNum').classList.add('roll');let n=0;
+    const t=setInterval(()=>{$('lotNum').textContent=left[Math.floor(Math.random()*left.length)];
+      if(++n>=12){clearInterval(t);const v=left.splice(Math.floor(Math.random()*left.length),1)[0];used.push(v);
+        $('lotNum').textContent=v;$('lotNum').classList.remove('roll');$('lotList').innerHTML=used.map(x=>'<span>'+x+'</span>').join('');
+        $('lotInfo').textContent='還剩 '+left.length+' 個號碼';busy=false}},60);
+  };
+})();
+
+/* ---------- 迷你計時鐘：第一次進入活動一開始計時 ---------- */
+(()=>{let t0=0;const fmt=ms=>{const t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60,p=n=>String(n).padStart(2,'0');return(h?h+':':'')+p(m)+':'+p(x)};
+  document.addEventListener('click',e=>{if(t0||!e.target.closest('#vHome [data-go="town"]'))return;t0=Date.now();$('clk').classList.add('on');setInterval(()=>$('clkT').textContent=fmt(Date.now()-t0),500)});})();
+route();
+}
+</script>
+</body>
+</html>
